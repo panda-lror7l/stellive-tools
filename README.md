@@ -9,7 +9,7 @@
 
 ## 🧰 도구 한눈에 보기
 
-| 도구 | 바로 열기 | 저장소 | 한 줄 소개 |
+| 도구 | 사이트 | 저장소 | 한 줄 소개 |
 | --- | --- | --- | --- |
 | 📅 **스텔라이브 일정 캘린더** | [열기](https://panda-lror7l.github.io/stellive-calendar/) | [stellive-calendar](https://github.com/panda-lror7l/stellive-calendar) | 멤버 생일·기념일·굿즈 일정을 내 캘린더에 자동 구독 |
 | 🎧 **스텔라이브 테마별 뮤직 플레이어** | [열기](https://panda-lror7l.github.io/stellive-music/) | [stellive-music](https://github.com/panda-lror7l/stellive-music) | 공식 유튜브 76곡을 테마·멤버별로 골라 듣는 플레이어 |
