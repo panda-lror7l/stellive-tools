@@ -41,11 +41,14 @@
 
 원하는 만큼만 구독할 수 있게 파일을 세 가지로 나눠 뒀습니다.
 
-| 캘린더 | 파일 | 아이폰 | 구글 캘린더 |
-| --- | --- | --- | --- |
-| **전체** (생일·기념일 + 굿즈·행사) | `stellive-all.ics` | [구독](webcal://panda-lror7l.github.io/stellive-calendar/stellive-all.ics) | [추가](https://calendar.google.com/calendar/render?cid=https%3A%2F%2Fpanda-lror7l.github.io%2Fstellive-calendar%2Fstellive-all.ics) |
-| **생일 · 기념일**만 | `stellive-anniversary.ics` | [구독](webcal://panda-lror7l.github.io/stellive-calendar/stellive-anniversary.ics) | [추가](https://calendar.google.com/calendar/render?cid=https%3A%2F%2Fpanda-lror7l.github.io%2Fstellive-calendar%2Fstellive-anniversary.ics) |
-| **굿즈 · 행사**만 | `stellive-events.ics` | [구독](webcal://panda-lror7l.github.io/stellive-calendar/stellive-events.ics) | [추가](https://calendar.google.com/calendar/render?cid=https%3A%2F%2Fpanda-lror7l.github.io%2Fstellive-calendar%2Fstellive-events.ics) |
+| 캘린더 | 피드 주소 (아이폰·안드로이드·아웃룩) | 구글 캘린더 한 번에 추가 |
+| --- | --- | --- |
+| **전체** (생일·기념일 + 굿즈·행사) | `https://panda-lror7l.github.io/stellive-calendar/stellive-all.ics` | [추가](https://calendar.google.com/calendar/render?cid=https%3A%2F%2Fpanda-lror7l.github.io%2Fstellive-calendar%2Fstellive-all.ics) |
+| **생일 · 기념일**만 | `https://panda-lror7l.github.io/stellive-calendar/stellive-anniversary.ics` | [추가](https://calendar.google.com/calendar/render?cid=https%3A%2F%2Fpanda-lror7l.github.io%2Fstellive-calendar%2Fstellive-anniversary.ics) |
+| **굿즈 · 행사**만 | `https://panda-lror7l.github.io/stellive-calendar/stellive-events.ics` | [추가](https://calendar.google.com/calendar/render?cid=https%3A%2F%2Fpanda-lror7l.github.io%2Fstellive-calendar%2Fstellive-events.ics) |
+
+아이폰이라면 위 주소를 붙여넣는 것보다 **구독 페이지의 “아이폰 캘린더” 버튼**을 누르는 쪽이 간편합니다.
+(`webcal://` 주소로 바로 열려 “캘린더 구독” 화면이 뜹니다)
 
 ### 구독 방법 (요약)
 
