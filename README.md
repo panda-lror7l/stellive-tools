@@ -13,7 +13,7 @@
 | 도구 | 사이트 | 저장소 | 한 줄 소개 |
 | --- | --- | --- | --- |
 | 🌌 **스텔 노트 (StelNote)** | [열기](https://panda-lror7l.github.io/stellive-portal/) | [stellive-portal](https://github.com/panda-lror7l/stellive-portal) | 생일 D-DAY · 멤버 도감 14명 · 입덕 연대기 · 링크 허브 · 오늘의 추천곡을 한 페이지에 |
-| 📅 **스텔라이브 일정 캘린더** | [열기](https://panda-lror7l.github.io/stellive-calendar/) | [stellive-calendar](https://github.com/panda-lror7l/stellive-calendar) | 멤버 생일·기념일·굿즈 일정을 내 캘린더에 자동 구독 |
+| 📅 **스텔라이브 일정 캘린더** | [열기](https://panda-lror7l.github.io/stellive-calendar/) | [stellive-calendar](https://github.com/panda-lror7l/stellive-calendar) | 생일·기념일·굿즈 일정 + 확정 방송까지 내 캘린더에 자동 구독 |
 | 🎧 **스텔라이브 테마별 뮤직 플레이어** | [열기](https://panda-lror7l.github.io/stellive-music/) | [stellive-music](https://github.com/panda-lror7l/stellive-music) | 공식 유튜브 76곡을 테마·멤버별로 골라 듣는 플레이어 |
 
 ---
@@ -51,8 +51,9 @@
 **바로 열기 → <https://panda-lror7l.github.io/stellive-calendar/>**
 **저장소 → <https://github.com/panda-lror7l/stellive-calendar>**
 
-스텔라이브 멤버의 생일과 기념일, 그리고 공식 사이트에 올라오는 굿즈·행사 일정을
-아이폰 캘린더 · 구글 캘린더 · 아웃룩에 **한 번만 구독하면 매일 알아서 갱신**되는 캘린더입니다.
+스텔라이브 멤버의 생일과 기념일, 공식 사이트에 올라오는 굿즈·행사 일정,
+그리고 StelLight에 **시간까지 확정된 방송 일정**을
+아이폰 캘린더 · 구글 캘린더 · 아웃룩에 **한 번만 구독하면 3시간마다 알아서 갱신**되는 캘린더입니다.
 직접 일정을 옮겨 적을 필요가 없어요.
 
 ### 담긴 일정
@@ -65,17 +66,24 @@
   스텔라이브 결성일(2022-12-28), 1·2·3·4기 데뷔일, 에버리스 재편일(2025-09-20).
 - **굿즈 · 행사 — 공식 홈페이지 진행 중 일정 자동 반영**
   `stellive.me/news` 공지 중 **기간이 적힌 일정**만 옮깁니다(생일 한정 굿즈 예약 판매, 크리스마스 한정 굿즈, 팝업스토어 온라인 판매 등).
-  GitHub Actions가 **매일 09:00(KST)** 공지를 다시 읽어 새 일정을 넣고, 내용이 실제로 바뀔 때만 커밋합니다.
+- **확정 방송 — StelLight(https://stellight.fans, MIT) 연동**
+  StelLight 공개 API에서 `isFixedTime: true`인 방송만 옮깁니다. 어제부터 30일 뒤까지,
+  제목이 “휴방”인 항목과 졸업 멤버 일정은 빼고, 멤버별 피드도 따로 있습니다.
+  GitHub Actions가 **3시간마다** 공지와 방송 일정을 다시 읽어 새 일정을 넣고, 내용이 실제로 바뀔 때만 커밋합니다.
 
-### 캘린더 3종
+### 캘린더 4종 + 멤버별 방송 피드
 
-원하는 만큼만 구독할 수 있게 파일을 세 가지로 나눠 뒀습니다.
+원하는 만큼만 구독할 수 있게 파일을 나눠 뒀습니다.
 
 | 캘린더 | 피드 주소 (아이폰·안드로이드·아웃룩) | 구글 캘린더 한 번에 추가 |
 | --- | --- | --- |
 | **전체** (생일·기념일 + 굿즈·행사) | `https://panda-lror7l.github.io/stellive-calendar/stellive-all.ics` | [추가](https://calendar.google.com/calendar/render?cid=https%3A%2F%2Fpanda-lror7l.github.io%2Fstellive-calendar%2Fstellive-all.ics) |
 | **생일 · 기념일**만 | `https://panda-lror7l.github.io/stellive-calendar/stellive-anniversary.ics` | [추가](https://calendar.google.com/calendar/render?cid=https%3A%2F%2Fpanda-lror7l.github.io%2Fstellive-calendar%2Fstellive-anniversary.ics) |
 | **굿즈 · 행사**만 | `https://panda-lror7l.github.io/stellive-calendar/stellive-events.ics` | [추가](https://calendar.google.com/calendar/render?cid=https%3A%2F%2Fpanda-lror7l.github.io%2Fstellive-calendar%2Fstellive-events.ics) |
+| **확정 방송** (StelLight) | `https://panda-lror7l.github.io/stellive-calendar/schedules.ics` | [추가](https://calendar.google.com/calendar/render?cid=https%3A%2F%2Fpanda-lror7l.github.io%2Fstellive-calendar%2Fschedules.ics) |
+| **확정 방송 · 아라하시 타비** | `https://panda-lror7l.github.io/stellive-calendar/schedules/tabi.ics` | [추가](https://calendar.google.com/calendar/render?cid=https%3A%2F%2Fpanda-lror7l.github.io%2Fstellive-calendar%2Fschedules%2Ftabi.ics) |
+
+멤버별 방송 피드는 활동 중 14명 모두 있습니다 — 주소의 `tabi` 자리에 `yuni` · `huya` · `hina` · `mashiro` · `lize` · `shibuki` · `rin` · `nana` · `riko` · `toa` · `rang` · `hiyori` · `mary` 를 넣으면 됩니다.
 
 아이폰이라면 위 주소를 붙여넣는 것보다 **구독 페이지의 “아이폰 캘린더” 버튼**을 누르는 쪽이 간편합니다.
 (`webcal://` 주소로 바로 열려 “캘린더 구독” 화면이 뜹니다)
