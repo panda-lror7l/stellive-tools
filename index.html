@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("stellive-portal-theme")||((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<script>try{var f=JSON.parse(localStorage.getItem("stellive-portal-fav")||"null");var d=document.documentElement.getAttribute("data-theme")==="light"?"light":"dark";if(f&&f[d]){var s=document.documentElement.style;s.setProperty("--p1",f[d].p1);s.setProperty("--p2",f[d].p2);s.setProperty("--p3",f[d].p3);s.setProperty("--accent",f[d].p2);}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스텔라이브 도구 · STELLIVE TOOLS — 팬 제작 도구 모음</title>
+<meta name="description" content="스텔라이브를 좋아해서 직접 만든 무료 웹 도구 3종을 모은 페이지. 스텔 노트(StelNote), 일정 캘린더, 테마별 뮤직 플레이어. 설치·가입·결제 없이 링크만 열면 돼요. 비공식 팬 제작.">
+<meta name="author" content="panda-lror7l">
+<meta name="theme-color" content="#05060f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f7ff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://panda-lror7l.github.io/stellive-tools/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="스텔라이브 도구 (Stellive Tools)">
+<meta property="og:title" content="스텔라이브 도구 · STELLIVE TOOLS — 팬 제작 도구 모음">
+<meta property="og:description" content="스텔 노트 · 일정 캘린더 · 테마별 뮤직 플레이어. 스텔라이브 팬이 혼자 만든 무료 웹 도구 3종을 한곳에.">
+<meta property="og:url" content="https://panda-lror7l.github.io/stellive-tools/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="스텔라이브 도구 · STELLIVE TOOLS — 팬 제작 도구 모음">
+<meta name="twitter:description" content="스텔 노트 · 일정 캘린더 · 테마별 뮤직 플레이어. 혼자 만든 스텔라이브 팬 도구 3종.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a9e5ff'/%3E%3Cstop offset='0.5' stop-color='%23ad97f3'/%3E%3Cstop offset='1' stop-color='%23f4a5c2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070a18'/%3E%3Cpath d='M32 10l5.2 14.8L52 30l-14.8 5.2L32 50l-5.2-14.8L12 30l14.8-5.2z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261204a">
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <canvas id="starfield"></canvas>
+  <div class="sky__nebula sky__nebula--1"></div>
+  <div class="sky__nebula sky__nebula--2"></div>
+  <div class="sky__nebula sky__nebula--3"></div>
+  <div class="sky__grid"></div>
+</div>
+
+<a class="skip" href="#main">본문으로 바로 가기</a>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#home" aria-label="맨 위로">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6l2.3 6.6 6.6 2.3-6.6 2.3L12 20.4l-2.3-6.6L3.1 11.5l6.6-2.3z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand__text">Stel<span class="brand__note">Tools</span></span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="주요 섹션">
+      <a href="#tools">도구</a>
+      <a href="#feeds">캘린더 주소</a>
+      <a href="#more">더 보기</a>
+      <a href="#license">라이선스</a>
+      <a class="nav__note" href="https://panda-lror7l.github.io/stellive-portal/">스텔 노트
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </nav>
+    <div class="nav__actions">
+      <a class="icon-btn nav__repo" href="https://github.com/panda-lror7l/stellive-tools" target="_blank" rel="noopener" aria-label="GitHub 저장소" title="GitHub 저장소">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="테마 바꾸기" aria-pressed="false" title="다크 / 라이트 테마">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-13.5a1 1 0 0 1 1 1V6a1 1 0 0 1-2 0V4.5a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1V21a1 1 0 0 1-2 0v-1.5a1 1 0 0 1 1-1zM3.5 12a1 1 0 0 1 1-1H6a1 1 0 0 1 0 2H4.5a1 1 0 0 1-1-1zm15 0a1 1 0 0 1 1-1H21a1 1 0 0 1 0 2h-1.5a1 1 0 0 1-1-1zM5.6 5.6a1 1 0 0 1 1.4 0l1 1A1 1 0 1 1 6.7 8l-1-1a1 1 0 0 1 0-1.4zm11.4 11.4a1 1 0 0 1 1.4 0l1 1a1 1 0 0 1-1.4 1.4l-1-1a1 1 0 0 1 0-1.4zm2.4-11.4a1 1 0 0 1 0 1.4l-1 1A1 1 0 0 1 17 6.7l1-1a1 1 0 0 1 1.4-.1zM7 18l-1 1a1 1 0 0 1-1.4-1.4l1-1A1 1 0 0 1 7 18z"/></svg>
+      </button>
+      <button class="icon-btn nav__menu" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="home">
+    <div class="wrap">
+      <p class="hero__badge reveal">
+        <span class="dot" aria-hidden="true"></span>
+        비공식 팬 제작 · UNOFFICIAL FAN PROJECT
+      </p>
+      <h1 class="hero__title reveal">
+        <span class="hero__title-line">스텔라이브</span>
+        <span class="hero__title-line hero__title-line--accent">도구 모음</span>
+      </h1>
+      <p class="hero__sub reveal">
+        스텔라이브를 좋아하는 마음으로 혼자 만든 <strong>무료 웹 도구 3종</strong>이에요.
+        설치도, 가입도, 결제도 없이 링크만 열면 바로 써요.
+        <br class="br-pc">스텔 노트에서 고른 <strong>다크·라이트</strong>와 <strong>최애 상징색</strong>이 이 페이지에도 그대로 이어져요.
+      </p>
+      <div class="hero__actions reveal">
+        <a class="btn btn--primary" href="https://panda-lror7l.github.io/stellive-portal/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l2.6 7.2 7.2 2.6-7.2 2.6L12 22.8l-2.6-7.2L2.2 13z"/></svg>
+          스텔 노트부터 열기
+        </a>
+        <a class="btn btn--ghost" href="#tools">도구 한눈에 보기</a>
+      </div>
+
+      <div class="hero__stats reveal" role="list">
+        <div class="stat" role="listitem"><strong>3</strong><span>웹 도구</span></div>
+        <div class="stat" role="listitem"><strong>14</strong><span>활동 멤버</span></div>
+        <div class="stat" role="listitem"><strong>76</strong><span>공식 영상 곡</span></div>
+        <div class="stat" role="listitem"><strong>5</strong><span>캘린더 피드</span></div>
+      </div>
+
+      <p class="hero__meta reveal">
+        <span class="hero__since">만든 날짜 <strong>2026.12.01</strong></span>
+        <span class="hero__dot" aria-hidden="true">·</span>
+        <span class="hero__since">서버비 <strong>0원</strong> · 정적 파일만</span>
+      </p>
+    </div>
+    <a class="hero__scroll" href="#tools" aria-label="아래로">
+      <span></span>
+    </a>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="wrap">
+      <header class="head reveal">
+        <p class="head__eyebrow">TOOLS</p>
+        <h2 class="head__title">지금 바로 쓸 수 있는 것</h2>
+        <p class="head__desc">셋 다 같은 계정 없이 열려요. 스텔 노트에서 최애 상징색을 골랐다면 이 페이지의 포인트 컬러도 같이 바뀌어요.</p>
+      </header>
+
+      <div class="toolgrid">
+
+        <article class="tool tool--lead reveal" style="--c:#ad97f3">
+          <div class="tool__glow" aria-hidden="true"></div>
+          <div class="tool__main">
+            <div class="tool__top">
+              <span class="tool__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 6.2L20.4 11l-6.2 2.2L12 19.4 9.8 13.2 3.6 11l6.2-1.8z"/><path d="M18.5 16.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg>
+              </span>
+              <div>
+                <p class="tool__kicker">대표 · STELNOTE</p>
+                <h3 class="tool__name">스텔 노트</h3>
+              </div>
+              <span class="tool__tag">팬 노트</span>
+            </div>
+            <p class="tool__desc">
+              생일 D-DAY부터 멤버 도감, 연혁, 라이브, 오늘의 추천곡까지 — 스텔라이브를 한 페이지에 모은 노트예요.
+              치지직으로 로그인하면 내 팔로우·구독 기록도 볼 수 있어요.
+            </p>
+            <ul class="tool__points">
+              <li><span class="tick" aria-hidden="true"></span>생일·기념일 <b>1초 단위</b> D-DAY</li>
+              <li><span class="tick" aria-hidden="true"></span>멤버 도감 <b>14명</b> · 연혁 타임라인</li>
+              <li><span class="tick" aria-hidden="true"></span>치지직 라이브 <b>ON AIR</b></li>
+              <li><span class="tick" aria-hidden="true"></span>최애 상징색 테마 · 다크/라이트</li>
+            </ul>
+            <div class="tool__actions">
+              <a class="btn btn--primary btn--sm" href="https://panda-lror7l.github.io/stellive-portal/">열기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="tool__repo" href="https://github.com/panda-lror7l/stellive-portal" target="_blank" rel="noopener">저장소</a>
+            </div>
+          </div>
+          <div class="tool__side" aria-hidden="true">
+            <div class="mini">
+              <p class="mini__label">한 페이지에</p>
+              <ul class="mini__rows">
+                <li><span>D-DAY</span><b>생일 · 기념일</b></li>
+                <li><span>도감</span><b>멤버 14명</b></li>
+                <li><span>연혁</span><b>31건의 기록</b></li>
+                <li><span>추천곡</span><b>공식 영상 76곡</b></li>
+              </ul>
+              <p class="mini__foot">치지직 로그인하면 내 기록까지</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="tool reveal" style="--c:#8fe1b0">
+          <div class="tool__glow" aria-hidden="true"></div>
+          <div class="tool__top">
+            <span class="tool__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 14h3M8 17h6"/></svg>
+            </span>
+            <div>
+              <p class="tool__kicker">CALENDAR</p>
+              <h3 class="tool__name">일정 캘린더</h3>
+            </div>
+          </div>
+          <p class="tool__desc">생일·기념일·굿즈 일정에 확정 방송까지. 내 캘린더 앱에 <b>한 번만 구독</b>하면 매일 오전 9시에 알아서 갱신돼요.</p>
+          <ul class="tool__points">
+            <li><span class="tick" aria-hidden="true"></span>생일 14명 · 기념일 6건</li>
+            <li><span class="tick" aria-hidden="true"></span>굿즈·행사 공지 자동 반영</li>
+            <li><span class="tick" aria-hidden="true"></span>StelLight 확정 방송 연동</li>
+          </ul>
+          <div class="tool__actions">
+            <a class="btn btn--ghost btn--sm" href="https://panda-lror7l.github.io/stellive-calendar/">열기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="tool__repo" href="https://github.com/panda-lror7l/stellive-calendar" target="_blank" rel="noopener">저장소</a>
+          </div>
+        </article>
+
+        <article class="tool reveal" style="--c:#f4a5c2">
+          <div class="tool__glow" aria-hidden="true"></div>
+          <div class="tool__top">
+            <span class="tool__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3.5v3M12 17.5v3"/></svg>
+            </span>
+            <div>
+              <p class="tool__kicker">MUSIC</p>
+              <h3 class="tool__name">테마별 뮤직 플레이어</h3>
+            </div>
+          </div>
+          <p class="tool__desc">공식 유튜브 <b>76곡</b>을 테마와 멤버로 골라 듣는 미니 플레이어예요. 영상은 유튜브 공식 플레이어로 연결만 해요.</p>
+          <ul class="tool__points">
+            <li><span class="tick" aria-hidden="true"></span>오리지널 19곡 + 커버·단체 57곡</li>
+            <li><span class="tick" aria-hidden="true"></span>테마·멤버 필터 · 셔플</li>
+            <li><span class="tick" aria-hidden="true"></span>PC 단축키 · 영상 모드</li>
+          </ul>
+          <div class="tool__actions">
+            <a class="btn btn--ghost btn--sm" href="https://panda-lror7l.github.io/stellive-music/">열기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="tool__repo" href="https://github.com/panda-lror7l/stellive-music" target="_blank" rel="noopener">저장소</a>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="note reveal">세 도구 모두 서버·빌드 없이 정적 파일로 돌아가요. 자세한 설명과 사용법은 <a href="https://github.com/panda-lror7l/stellive-tools#readme" target="_blank" rel="noopener">README</a>에 정리해 뒀어요.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="feeds">
+    <div class="wrap">
+      <header class="head reveal">
+        <p class="head__eyebrow">CALENDAR FEEDS</p>
+        <h2 class="head__title">캘린더는 주소만 복사하면 끝</h2>
+        <p class="head__desc">아이폰·안드로이드 캘린더나 구글 캘린더의 “인터넷 캘린더 / URL로 추가”에 붙여넣으면 돼요. 원하는 것만 골라서 구독할 수 있어요.</p>
+      </header>
+
+      <ul class="feeds reveal">
+        <li class="feed" style="--c:#8fe1b0">
+          <div class="feed__body">
+            <p class="feed__name">전체 <span class="feed__tag">추천</span></p>
+            <code class="feed__url">stellive-calendar/stellive-all.ics</code>
+          </div>
+          <button class="feed__copy" type="button" data-copy="https://panda-lror7l.github.io/stellive-calendar/stellive-all.ics">복사</button>
+        </li>
+        <li class="feed" style="--c:#a9e5ff">
+          <div class="feed__body">
+            <p class="feed__name">생일 · 기념일만</p>
+            <code class="feed__url">stellive-calendar/stellive-anniversary.ics</code>
+          </div>
+          <button class="feed__copy" type="button" data-copy="https://panda-lror7l.github.io/stellive-calendar/stellive-anniversary.ics">복사</button>
+        </li>
+        <li class="feed" style="--c:#ffc14b">
+          <div class="feed__body">
+            <p class="feed__name">굿즈 · 행사만</p>
+            <code class="feed__url">stellive-calendar/stellive-events.ics</code>
+          </div>
+          <button class="feed__copy" type="button" data-copy="https://panda-lror7l.github.io/stellive-calendar/stellive-events.ics">복사</button>
+        </li>
+        <li class="feed" style="--c:#f4a5c2">
+          <div class="feed__body">
+            <p class="feed__name">확정 방송 (StelLight)</p>
+            <code class="feed__url">stellive-calendar/schedules.ics</code>
+          </div>
+          <button class="feed__copy" type="button" data-copy="https://panda-lror7l.github.io/stellive-calendar/schedules.ics">복사</button>
+        </li>
+        <li class="feed" style="--c:#ad97f3">
+          <div class="feed__body">
+            <p class="feed__name">확정 방송 · 아라하시 타비</p>
+            <code class="feed__url">stellive-calendar/schedules/tabi.ics</code>
+          </div>
+          <button class="feed__copy" type="button" data-copy="https://panda-lror7l.github.io/stellive-calendar/schedules/tabi.ics">복사</button>
+        </li>
+      </ul>
+
+      <p class="note reveal">멤버별 방송 피드는 주소의 <b>tabi</b> 자리에 <b>yuni · huya · hina · mashiro · lize · shibuki · rin · nana · riko · toa · rang · hiyori · mary</b>를 넣으면 돼요. 아이폰은 구독 페이지의 “아이폰 캘린더” 버튼이 더 간편해요.</p>
+    </div>
+  </section>
+
+  <section class="section" id="more">
+    <div class="wrap">
+      <header class="head reveal">
+        <p class="head__eyebrow">MORE</p>
+        <h2 class="head__title">다른 곳에서도</h2>
+        <p class="head__desc">노트로 돌아가거나, 소스와 원문을 확인하고 싶을 때.</p>
+      </header>
+
+      <div class="linkgrid reveal">
+        <a class="linkcard" style="--c:#ad97f3" href="https://panda-lror7l.github.io/stellive-portal/">
+          <span class="linkcard__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5L12 5l8 7.5"/><path d="M6.5 11v8h11v-8"/></svg>
+          </span>
+          <span class="linkcard__body">
+            <span class="linkcard__name">스텔 노트로 돌아가기</span>
+            <span class="linkcard__desc">생일 D-DAY · 멤버 도감 · 연혁</span>
+          </span>
+          <span class="linkcard__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="linkcard" style="--c:#a9e5ff" href="https://github.com/panda-lror7l" target="_blank" rel="noopener">
+          <span class="linkcard__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.19-3.37-1.19-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 2.5-.34c.85 0 1.71.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg>
+          </span>
+          <span class="linkcard__body">
+            <span class="linkcard__name">GitHub · panda-lror7l</span>
+            <span class="linkcard__desc">도구 3종 저장소와 소스 코드</span>
+          </span>
+          <span class="linkcard__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="linkcard" style="--c:#8fe1b0" href="https://stellive.me/guideline" target="_blank" rel="noopener">
+          <span class="linkcard__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h9l5 5v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-14a1 1 0 0 1 1-1z"/><path d="M13.5 4.5V10H19"/></svg>
+          </span>
+          <span class="linkcard__body">
+            <span class="linkcard__name">2차 창작 가이드라인</span>
+            <span class="linkcard__desc">stellive.me · 팬 창작 안내</span>
+          </span>
+          <span class="linkcard__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="linkcard" style="--c:#ffc14b" href="https://stellive.me/news" target="_blank" rel="noopener">
+          <span class="linkcard__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5H16v14H5.5A1.5 1.5 0 0 1 4 17.5z"/><path d="M16 9h3.5v7a1.5 1.5 0 0 1-1.5 1.5H16"/><path d="M7 8.5h5M7 11.5h5"/></svg>
+          </span>
+          <span class="linkcard__body">
+            <span class="linkcard__name">스텔라이브 공지</span>
+            <span class="linkcard__desc">stellive.me · 일정 원문 확인</span>
+          </span>
+          <span class="linkcard__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="license">
+    <div class="wrap">
+      <div class="license reveal">
+        <header class="head head--tight">
+          <p class="head__eyebrow">LICENSE</p>
+          <h2 class="head__title">코드는 이렇게 쓸 수 있어요</h2>
+          <p class="head__desc">세 도구의 코드는 <b>Panda-LrOr7l Custom Source License</b>(비공개·출처 표시 조건)를 따라요.</p>
+        </header>
+        <ul class="license__list">
+          <li><span class="license__k">허용</span>비상업적·개인적 목적의 사용 · 복사 · 수정 · 병합</li>
+          <li><span class="license__k license__k--no">금지</span>원작자의 사전 서면 허가 없는 출판과 상업적 판매·제공</li>
+          <li><span class="license__k">배포 시</span>원작자 <b>panda-lror7l</b> 표시, 원본 저장소 출처, 라이선스 전문 함께 표시</li>
+        </ul>
+        <div class="license__foot">
+          <a class="btn btn--ghost btn--sm" href="https://github.com/panda-lror7l/stellive-tools/blob/main/LICENSE" target="_blank" rel="noopener">라이선스 전문 보기</a>
+          <p class="license__content">곡·영상·프로필 사진·일정 정보의 권리는 스텔라이브와 각 원저작자에게 있고, 이 라이선스는 그 콘텐츠에 적용되지 않아요. 확정 방송 일정은 <b>StelLight</b>(MIT) 공개 API에서 가져와요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <div class="foot__brand">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6l2.3 6.6 6.6 2.3-6.6 2.3L12 20.4l-2.3-6.6L3.1 11.5l6.6-2.3z" fill="currentColor"/></svg></span>
+      <div>
+        <p class="foot__title">STELLIVE TOOLS</p>
+        <p class="foot__sub">비공식 팬 제작 도구 모음 · 만든 날짜 <strong>2026.12.01</strong></p>
+      </div>
+    </div>
+    <p class="foot__disc">
+      <strong>비공식 프로젝트입니다.</strong> 스텔라이브 공식 서비스가 아니며, 공식 로고를 사용하지 않았고 스텔라이브 및 각 원저작자와 제휴 관계가 없습니다.
+      멤버 프로필 사진은 스텔라이브 공식 프로필 이미지를 비영리 팬 목적으로 인용한 것으로, 멤버 정보·사진·일정·곡의 모든 권리는 스텔라이브(STELLIVE)와 원저작자에게 있습니다.
+      일정·곡 정보의 원문은 항상 <a href="https://stellive.me/news" target="_blank" rel="noopener">stellive.me 공지</a>에서 확인해 주세요.
+    </p>
+    <div class="foot__links">
+      <a href="https://panda-lror7l.github.io/stellive-portal/">스텔 노트</a>
+      <a href="https://panda-lror7l.github.io/stellive-calendar/">캘린더</a>
+      <a href="https://panda-lror7l.github.io/stellive-music/">뮤직 플레이어</a>
+      <a href="https://github.com/panda-lror7l/stellive-tools" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/panda-lror7l/stellive-tools/blob/main/LICENSE" target="_blank" rel="noopener">커스텀 라이선스</a>
+      <a href="https://stellive.me/guideline" target="_blank" rel="noopener">2차 창작 가이드라인</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/app.js?v=20261204a"></script>
+</body>
+</html>

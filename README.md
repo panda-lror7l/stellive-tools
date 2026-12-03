@@ -2,6 +2,7 @@
 
 스텔라이브(STELLIVE)를 좋아해서 직접 만든 **무료 웹 도구 3종**을 한곳에 모아 둔 페이지입니다.
 설치할 것도, 가입할 것도, 돈 낼 것도 없이 링크만 열면 바로 쓸 수 있어요.
+**▶ 도구 모음 페이지 — <https://panda-lror7l.github.io/stellive-tools/>**
 **먼저 열어 볼 곳은 스텔 노트(StelNote)** — 생일 D-DAY부터 연대기·멤버 도감·추천곡까지 한 페이지에 담았어요.
 
 > ⚠️ **비공식 팬 제작 프로젝트입니다. 스텔라이브 공식 서비스가 아닙니다.**
@@ -15,6 +16,11 @@
 | 🌌 **스텔 노트 (StelNote)** | [열기](https://panda-lror7l.github.io/stellive-portal/) | [stellive-portal](https://github.com/panda-lror7l/stellive-portal) | 생일 D-DAY · 멤버 도감 14명 · 입덕 연대기 · 링크 허브 · 오늘의 추천곡을 한 페이지에 |
 | 📅 **스텔라이브 일정 캘린더** | [열기](https://panda-lror7l.github.io/stellive-calendar/) | [stellive-calendar](https://github.com/panda-lror7l/stellive-calendar) | 생일·기념일·굿즈 일정 + 확정 방송까지 내 캘린더에 자동 구독 |
 | 🎧 **스텔라이브 테마별 뮤직 플레이어** | [열기](https://panda-lror7l.github.io/stellive-music/) | [stellive-music](https://github.com/panda-lror7l/stellive-music) | 공식 유튜브 76곡을 테마·멤버별로 골라 듣는 플레이어 |
+
+## 🧭 도구 모음 페이지
+
+세 도구를 카드로 모은 소개 페이지입니다 — <https://panda-lror7l.github.io/stellive-tools/>
+스텔 노트와 같은 오리진이라, 스텔 노트에서 고른 다크/라이트 테마와 최애 상징색이 이 페이지에도 그대로 이어집니다.
 
 ---
 
