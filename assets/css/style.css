@@ -231,6 +231,7 @@ ul,ol{padding:0;list-style:none}
 .tool__desc b{color:var(--text);font-weight:600}
 .tool__points{display:flex;flex-direction:column;gap:8px}
 .tool__points li{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--text-2);line-height:1.5}
+.tool__points li > span:last-child{flex:1 1 auto;min-width:0}
 .tool__points b{color:var(--text);font-weight:700}
 .tick{margin-top:6px;flex:none;width:6px;height:6px;border-radius:1px;transform:rotate(45deg);
   background:var(--cd);box-shadow:0 0 10px color-mix(in srgb,var(--c,var(--p2)) 70%,transparent)}
@@ -307,8 +308,9 @@ ul,ol{padding:0;list-style:none}
 .license__list{margin-top:18px;border-top:1px solid var(--line)}
 .license__list li{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);
   font-size:13.5px;line-height:1.7;color:var(--text-2)}
+.license__list li > span:last-child,.license__list li b{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
 .license__list b{color:var(--text);font-weight:700}
-.license__k{flex:none;margin-top:1px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.08em;
+.license__k{flex:0 0 auto;margin-top:1px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.08em;white-space:nowrap;
   color:var(--p5);border:1px solid color-mix(in srgb,var(--p5) 40%,transparent);border-radius:999px;padding:2px 9px}
 .license__k--no{color:var(--p3);border-color:color-mix(in srgb,var(--p3) 40%,transparent)}
 .license__foot{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-top:20px}
