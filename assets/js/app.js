@@ -18,6 +18,7 @@
   const canvas = $("#starfield");
   const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let skyCtx = null, skyStars = [], skyWish = null, skyRaf = 0;
+  let favPicker = null;
 
   const BG_DARK = [5 / 255, 6 / 255, 15 / 255];
   const BG_LIGHT = [246 / 255, 247 / 255, 252 / 255];
@@ -185,8 +186,6 @@
   });
 
   /* ---------------- 최애 상징색 선택기 ---------------- */
-  let favPicker = null;
-
   function paintFavMark(id) {
     const btn = $("#favBtn");
     const m = id ? MEMBERS.find((x) => x.id === id) : null;
