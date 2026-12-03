@@ -184,6 +184,17 @@ ul,ol{padding:0;list-style:none}
 [data-theme="light"] .theme-toggle .ico-sun{display:block}
 .nav__menu{display:none}
 
+/* ---------- 언어 전환 ---------- */
+.lang-pick{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface)}
+.lang-pick__btn{min-width:30px;height:26px;padding:0 5px;border:0;border-radius:999px;background:transparent;
+  color:var(--text-3);font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.06em;line-height:1;
+  cursor:pointer;transition:color .18s,background .18s}
+.lang-pick__btn:hover{color:var(--text);background:color-mix(in srgb, var(--text) 8%, transparent)}
+.lang-pick__btn.is-on{color:#0a0b17;background:linear-gradient(100deg,var(--p1),var(--p2))}
+[data-theme="light"] .lang-pick__btn.is-on{color:#fff}
+.nav__lang{display:none}
+
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:92svh;display:flex;flex-direction:column;justify-content:center;
   padding-top:calc(var(--qs-h) + var(--qs-top) + var(--nav-h) + 40px);padding-bottom:70px;text-align:center}
@@ -435,6 +446,11 @@ ul,ol{padding:0;list-style:none}
     margin:0;background:var(--bg);
     backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
   .nav.is-open .nav__links a{padding:12px 14px;border-radius:12px;font-size:15px}
+  .nav__lang{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-top:8px;padding:12px 14px 0;border-top:1px solid var(--line)}
+  .nav__lang-label{font-size:13.5px;font-weight:700;color:var(--text-2)}
+  .nav__lang .lang-pick__btn{min-width:42px;height:32px;font-size:11.5px}
+  .lang-pick--nav{display:none}
 }
 @media (max-width:720px){
   .toolgrid{grid-template-columns:1fr}
@@ -455,6 +471,8 @@ ul,ol{padding:0;list-style:none}
   .nav__repo{display:none}
   .tool__tag{display:none}
   .license__foot{flex-direction:column;gap:14px}
+  [data-lang="en"] .hero__stats,[data-lang="ja"] .hero__stats{display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));max-width:320px;margin-inline:auto}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;

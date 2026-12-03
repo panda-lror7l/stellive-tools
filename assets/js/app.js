@@ -8,6 +8,9 @@
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
   const root = document.documentElement;
+  const LANG = window.STOOLS && window.STOOLS.i18n;
+  const T = (key, fallback) => (LANG ? LANG.t(key, fallback) : fallback || "");
+  const langNow = () => (LANG ? LANG.lang() : "ko");
 
   /* ---------------- 테마 ----------------
      스텔 노트와 같은 오리진이라 localStorage 키를 그대로 나눠 쓴다. */
@@ -25,22 +28,24 @@
 
   /* 상징색은 스텔라이브 공식 멤버 페이지의 포인트 컬러. */
   const MEMBERS = [
-    { id: "yuni", name: "아야츠노 유니", color: "#ad97f3" },
-    { id: "huya", name: "사키하네 후야", color: "#5c457f" },
-    { id: "hina", name: "시라유키 히나", color: "#d0a382" },
-    { id: "mashiro", name: "네네코 마시로", color: "#540a0a" },
-    { id: "lize", name: "아카네 리제", color: "#7d3635" },
-    { id: "tabi", name: "아라하시 타비", color: "#a9e5ff" },
-    { id: "shibuki", name: "텐코 시부키", color: "#d7c6e8" },
-    { id: "rin", name: "아오쿠모 린", color: "#4d7dcd" },
-    { id: "nana", name: "하나코 나나", color: "#ff8ca1" },
-    { id: "riko", name: "유즈하 리코", color: "#8fe1b0" },
-    { id: "toa", name: "시즈키 토아", color: "#9347a1" },
-    { id: "rang", name: "코가네 랑", color: "#ffc14b" },
-    { id: "hiyori", name: "하나요 히요리", color: "#f4a5c2" },
-    { id: "mary", name: "토키노 메리", color: "#efd379" },
-    { id: "gangji", name: "강지", color: "#8182b8" }
+    { id: "yuni", name: "아야츠노 유니", en: "Ayatsuno Yuni", color: "#ad97f3" },
+    { id: "huya", name: "사키하네 후야", en: "Sakihane Huya", color: "#5c457f" },
+    { id: "hina", name: "시라유키 히나", en: "Shirayuki Hina", color: "#d0a382" },
+    { id: "mashiro", name: "네네코 마시로", en: "Neneko Mashiro", color: "#540a0a" },
+    { id: "lize", name: "아카네 리제", en: "Akane Lize", color: "#7d3635" },
+    { id: "tabi", name: "아라하시 타비", en: "Arahashi Tabi", color: "#a9e5ff" },
+    { id: "shibuki", name: "텐코 시부키", en: "Tenko Shibuki", color: "#d7c6e8" },
+    { id: "rin", name: "아오쿠모 린", en: "Aokumo Rin", color: "#4d7dcd" },
+    { id: "nana", name: "하나코 나나", en: "Hanako Nana", color: "#ff8ca1" },
+    { id: "riko", name: "유즈하 리코", en: "Yuzuha Riko", color: "#8fe1b0" },
+    { id: "toa", name: "시즈키 토아", en: "Shizuki Toa", color: "#9347a1" },
+    { id: "rang", name: "코가네 랑", en: "Cogane Rang", color: "#ffc14b" },
+    { id: "hiyori", name: "하나요 히요리", en: "Hanayo Hiyori", color: "#f4a5c2" },
+    { id: "mary", name: "토키노 메리", en: "Tokino Mary", color: "#efd379" },
+    { id: "gangji", name: "강지", en: "Gangji", color: "#8182b8" }
   ];
+
+  const memberName = (m) => (langNow() === "ko" || !m.en ? m.name : m.en);
 
   function hexToRgb(hex) {
     const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ""));
@@ -191,8 +196,10 @@
     const m = id ? MEMBERS.find((x) => x.id === id) : null;
     if (btn) {
       btn.classList.toggle("is-on", !!m);
-      btn.setAttribute("aria-label", m ? "최애 상징색 — " + m.name : "최애 상징색 테마");
-      btn.title = "최애 상징색 테마";
+      btn.setAttribute("aria-label", m
+        ? T("fav.ariaWith", "최애 상징색 — {name}").replace("{name}", memberName(m))
+        : T("fav.aria"));
+      btn.title = T("fav.aria");
       btn.style.setProperty("--fav-dot", m ? m.color : "var(--text-3)");
     }
     if (!favPicker) return;
@@ -211,10 +218,10 @@
     btn.type = "button";
     btn.id = "favBtn";
     btn.className = "icon-btn fav-btn";
-    btn.setAttribute("aria-label", "최애 상징색 테마");
+    btn.setAttribute("aria-label", T("fav.aria"));
     btn.setAttribute("aria-haspopup", "dialog");
     btn.setAttribute("aria-expanded", "false");
-    btn.title = "최애 상징색 테마";
+    btn.title = T("fav.aria");
     btn.innerHTML =
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">' +
         '<circle cx="12" cy="12" r="8.5"/>' +
@@ -229,22 +236,32 @@
     pop.id = "favPop";
     pop.hidden = true;
     pop.setAttribute("role", "dialog");
-    pop.setAttribute("aria-label", "최애 상징색 테마");
+    pop.setAttribute("aria-label", T("fav.aria"));
     pop.innerHTML =
-      '<p class="fav-pop__title">최애 상징색</p>' +
-      '<p class="fav-pop__sub">스텔 노트와 같은 값이에요. 여기서 골라도 두 사이트가 같이 바뀌어요.</p>' +
-      '<p class="fav-pop__label">테마 색</p>' +
+      '<p class="fav-pop__title">' + T("fav.title") + "</p>" +
+      '<p class="fav-pop__sub">' + T("fav.sub") + "</p>" +
+      '<p class="fav-pop__label">' + T("fav.label") + "</p>" +
       '<div class="fav-pop__grid"></div>' +
-      '<button class="fav-pop__reset" type="button" data-fav="">기본 색으로 되돌리기</button>';
+      '<button class="fav-pop__reset" type="button" data-fav="">' + T("fav.reset") + "</button>";
     document.body.appendChild(pop);
 
-    $(".fav-pop__grid", pop).innerHTML = MEMBERS.map((m) =>
-      '<button class="favpick" type="button" data-fav="' + m.id + '" aria-pressed="false">' +
-        '<span class="favpick__dot" style="--c:' + m.color + '" aria-hidden="true"></span>' +
-        '<span class="favpick__name">' + m.name + "</span>" +
-      "</button>"
-    ).join("");
+    function paintNames() {
+      pop.setAttribute("aria-label", T("fav.aria"));
+      $(".fav-pop__title", pop).textContent = T("fav.title");
+      $(".fav-pop__sub", pop).textContent = T("fav.sub");
+      $(".fav-pop__label", pop).textContent = T("fav.label");
+      $(".fav-pop__reset", pop).textContent = T("fav.reset");
+      $(".fav-pop__grid", pop).innerHTML = MEMBERS.map((m) =>
+        '<button class="favpick" type="button" data-fav="' + m.id + '" aria-pressed="false">' +
+          '<span class="favpick__dot" style="--c:' + m.color + '" aria-hidden="true"></span>' +
+          '<span class="favpick__name">' + memberName(m) + "</span>" +
+        "</button>"
+      ).join("");
+      paintFavMark((readFav() || {}).id || null);
+    }
     favPicker = pop;
+    paintNames();
+    document.addEventListener("stools:lang", paintNames);
 
     function open(show) {
       pop.hidden = !show;
@@ -398,7 +415,7 @@
       const open = !nav.classList.contains("is-open");
       nav.classList.toggle("is-open", open);
       menuBtn.setAttribute("aria-expanded", String(open));
-      menuBtn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+      menuBtn.setAttribute("aria-label", open ? T("nav.menuClose") : T("nav.menuOpen"));
     });
     $$(".nav__links a", nav).forEach((a) =>
       a.addEventListener("click", () => {
@@ -458,14 +475,13 @@
   $$(".feed__copy").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const ok = await copyText(btn.getAttribute("data-copy") || "");
-      if (!ok) { say("주소를 직접 복사해 주세요"); return; }
-      const label = btn.textContent;
+      if (!ok) { say(T("feeds.toastFail")); return; }
       btn.classList.add("is-done");
-      btn.textContent = "복사됨";
-      say("캘린더 주소를 복사했어요");
+      btn.textContent = T("feeds.copied");
+      say(T("feeds.toastOk"));
       window.setTimeout(() => {
         btn.classList.remove("is-done");
-        btn.textContent = label;
+        btn.textContent = T("feeds.copy");
       }, 1800);
     });
   });
