@@ -13,9 +13,9 @@
 
 | 도구 | 사이트 | 저장소 | 한 줄 소개 |
 | --- | --- | --- | --- |
-| 🌌 **스텔 노트 (StelNote)** | [열기](https://panda-lror7l.github.io/stellive-portal/) | [stellive-portal](https://github.com/panda-lror7l/stellive-portal) | 생일 D-DAY · 멤버 도감 14명 · 입덕 연대기 · 링크 허브 · 오늘의 추천곡을 한 페이지에 |
+| 🌌 **스텔 노트 (StelNote)** | [열기](https://panda-lror7l.github.io/stelnote/) | [stelnote](https://github.com/panda-lror7l/stelnote) | 생일 D-DAY · 멤버 도감 14명 · 입덕 연대기 · 링크 허브 · 오늘의 추천곡을 한 페이지에 |
 | 📅 **스텔라이브 일정 캘린더** | [열기](https://panda-lror7l.github.io/stellive-calendar/) | [stellive-calendar](https://github.com/panda-lror7l/stellive-calendar) | 생일·기념일·굿즈 일정 + 확정 방송까지 내 캘린더에 자동 구독 |
-| 🎧 **스텔라이브 테마별 뮤직 플레이어** | [열기](https://panda-lror7l.github.io/stellive-music/) | [stellive-music](https://github.com/panda-lror7l/stellive-music) | 공식 유튜브 76곡을 테마·멤버별로 골라 듣는 플레이어 |
+| 🎧 **스텔라이브 테마별 뮤직 플레이어** | [열기](https://panda-lror7l.github.io/stelnote-music/) | [stelnote-music](https://github.com/panda-lror7l/stelnote-music) | 공식 유튜브 76곡을 테마·멤버별로 골라 듣는 플레이어 |
 
 ## 🧭 도구 모음 페이지
 
@@ -24,10 +24,10 @@
 
 ---
 
-## 🌌 스텔 노트 (StelNote) — `stellive-portal` (대표 프로젝트)
+## 🌌 스텔 노트 (StelNote) — `stelnote` (대표 프로젝트)
 
-**바로 열기 → <https://panda-lror7l.github.io/stellive-portal/>**
-**저장소 → <https://github.com/panda-lror7l/stellive-portal>**
+**바로 열기 → <https://panda-lror7l.github.io/stelnote/>**
+**저장소 → <https://github.com/panda-lror7l/stelnote>**
 
 스텔라이브 팬이 혼자 만든 **모든 것을 한 페이지에 모은 팬 노트**입니다.
 별이 흐르는 밤하늘 배경 위에서 생일은 1초 단위로 세고, 2022년부터의 발자취는 타임라인으로 볼 수 있어요.
@@ -48,7 +48,7 @@
 - 서버·빌드 없이 정적 파일(`index.html` + CSS + JS)만으로 동작, 데이터는 `assets/js/data.js` 한 파일에서 관리
 
 > 날짜는 공식 공지·공식 음원 페이지·KINTEX 행사 안내와 한국어 위키백과를 교차 확인한 값만 넣었습니다.
-> 틀린 정보를 발견하면 [Issues](https://github.com/panda-lror7l/stellive-portal/issues)로 알려 주세요.
+> 틀린 정보를 발견하면 [Issues](https://github.com/panda-lror7l/stelnote/issues)로 알려 주세요.
 
 ---
 
@@ -112,10 +112,10 @@
 
 ---
 
-## 2. 🎧 스텔라이브 테마별 뮤직 플레이어 — `stellive-music`
+## 2. 🎧 스텔라이브 테마별 뮤직 플레이어 — `stelnote-music`
 
-**바로 열기 → <https://panda-lror7l.github.io/stellive-music/>**
-**저장소 → <https://github.com/panda-lror7l/stellive-music>**
+**바로 열기 → <https://panda-lror7l.github.io/stelnote-music/>**
+**저장소 → <https://github.com/panda-lror7l/stelnote-music>**
 
 스텔라이브 공식 유튜브 영상을 그대로 재생하는 미니 뮤직 플레이어입니다.
 서버 없이 정적 파일만으로 돌아가고, 모든 재생은 YouTube IFrame Player API로 공식 채널 영상에 연결될 뿐입니다.
