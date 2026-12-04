@@ -6,21 +6,21 @@
 <script>try{var f=JSON.parse(localStorage.getItem("stellive-portal-fav")||"null");var d=document.documentElement.getAttribute("data-theme")==="light"?"light":"dark";if(f&&f[d]){var s=document.documentElement.style;s.setProperty("--p1",f[d].p1);s.setProperty("--p2",f[d].p2);s.setProperty("--p3",f[d].p3);s.setProperty("--accent",f[d].p2);}}catch(e){}</script>
 <script>try{var l=localStorage.getItem("stellive-portal-lang");if(l==="en"||l==="ja"){document.documentElement.setAttribute("lang",l);document.documentElement.setAttribute("data-lang",l);}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>스텔라이브 도구 · STELLIVE TOOLS — 팬 제작 도구 모음</title>
-<meta name="description" content="스텔라이브를 좋아해서 직접 만든 무료 웹 도구 3종을 모은 페이지. 스텔 노트(StelNote), 일정 캘린더, 테마별 뮤직 플레이어. 설치·가입·결제 없이 링크만 열면 돼요. 비공식 팬 제작.">
+<title>스텔 노트 도구 모음 · StelNote Tools</title>
+<meta name="description" content="스텔 노트 도구 모음 — 스텔라이브를 좋아해서 혼자 만든 무료 웹 도구 3종(스텔 노트, 일정 캘린더, 테마별 뮤직 플레이어). 설치·가입·결제 없이 링크만 열면 돼요. 비공식 팬 제작.">
 <meta name="author" content="panda-lror7l">
 <meta name="theme-color" content="#05060f">
 <script>try{var t=document.documentElement.getAttribute("data-theme")==="light"?"light":"dark";var f=JSON.parse(localStorage.getItem("stellive-portal-fav")||"null");var p=f&&(f[t]||f.dark);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",(p&&p.p2)||(t==="light"?"#f7f7ff":"#05060f"));}catch(e){}</script>
 <link rel="canonical" href="https://panda-lror7l.github.io/stellive-tools/">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="스텔라이브 도구 (Stellive Tools)">
-<meta property="og:title" content="스텔라이브 도구 · STELLIVE TOOLS — 팬 제작 도구 모음">
+<meta property="og:site_name" content="스텔 노트 도구 모음 · StelNote Tools">
+<meta property="og:title" content="스텔 노트 도구 모음 · StelNote Tools">
 <meta property="og:description" content="스텔 노트 · 일정 캘린더 · 테마별 뮤직 플레이어. 스텔라이브 팬이 혼자 만든 무료 웹 도구 3종을 한곳에.">
 <meta property="og:url" content="https://panda-lror7l.github.io/stellive-tools/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="스텔라이브 도구 · STELLIVE TOOLS — 팬 제작 도구 모음">
+<meta name="twitter:title" content="스텔 노트 도구 모음 · StelNote Tools">
 <meta name="twitter:description" content="스텔 노트 · 일정 캘린더 · 테마별 뮤직 플레이어. 혼자 만든 스텔라이브 팬 도구 3종.">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a9e5ff'/%3E%3Cstop offset='0.5' stop-color='%23ad97f3'/%3E%3Cstop offset='1' stop-color='%23f4a5c2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070a18'/%3E%3Cpath d='M32 10l5.2 14.8L52 30l-14.8 5.2L32 50l-5.2-14.8L12 30l14.8-5.2z' fill='url(%23g)'/%3E%3C/svg%3E">
@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="assets/css/style.css?v=20261204n">
 </head>
 <body>
-<nav class="qs" aria-label="스텔라이브 도구 전환" data-i18n-aria="qs.aria">
+<nav class="qs" aria-label="스텔 노트 도구 전환" data-i18n-aria="qs.aria">
   <div class="qs__inner">
     <a class="qs__item" href="https://panda-lror7l.github.io/stellive-portal/">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.3 6.6 6.6 2.3-6.6 2.3L12 20.4l-2.3-6.6L3.1 11.5l6.6-2.3z"/></svg>
@@ -61,7 +61,7 @@
       <span class="brand__mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6l2.3 6.6 6.6 2.3-6.6 2.3L12 20.4l-2.3-6.6L3.1 11.5l6.6-2.3z" fill="currentColor"/></svg>
       </span>
-      <span class="brand__text">Stel<span class="brand__note">Tools</span></span>
+      <span class="brand__text">Stel<span class="brand__note">Note Tools</span></span>
     </a>
     <nav class="nav__links" id="navLinks" aria-label="주요 섹션" data-i18n-aria="nav.aria">
       <a href="#tools" data-i18n="nav.tools">도구</a>
@@ -106,7 +106,7 @@
         <span data-i18n="hero.badge">비공식 팬 제작 · UNOFFICIAL FAN PROJECT</span>
       </p>
       <h1 class="hero__title reveal">
-        <span class="hero__title-line" data-i18n="hero.title1">스텔라이브</span>
+        <span class="hero__title-line" data-i18n="hero.title1">스텔 노트</span>
         <span class="hero__title-line hero__title-line--accent" data-i18n="hero.title2">도구 모음</span>
       </h1>
       <p class="hero__sub reveal" data-i18n-html="hero.sub">
@@ -390,7 +390,7 @@
     <div class="foot__brand">
       <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6l2.3 6.6 6.6 2.3-6.6 2.3L12 20.4l-2.3-6.6L3.1 11.5l6.6-2.3z" fill="currentColor"/></svg></span>
       <div>
-        <p class="foot__title">STELLIVE TOOLS</p>
+        <p class="foot__title">STELNOTE TOOLS</p>
         <p class="foot__sub" data-i18n-html="foot.sub">비공식 팬 제작 도구 모음 · 만든 날짜 <strong>2026.12.01</strong></p>
       </div>
     </div>
@@ -412,7 +412,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/i18n.js?v=20261204b"></script>
+<script src="assets/js/i18n.js?v=20261205a"></script>
 <script src="assets/js/app.js?v=20261204h"></script>
 </body>
 </html>

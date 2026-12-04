@@ -1,5 +1,5 @@
 /* =========================================================
-   STELLIVE TOOLS — i18n.js
+   STELNOTE TOOLS — i18n.js
    한국어 / English / 日本語 문구 전환
    스텔 노트(stellive-portal)와 같은 오리진이라 언어 키를 그대로 나눠 쓴다.
    화면의 [data-i18n] · [data-i18n-html] · [data-i18n-aria] · [data-i18n-title]
@@ -14,14 +14,14 @@
   // [한국어, English, 日本語]
   const DICT = {
     "page.title": [
-      "스텔라이브 도구 · STELLIVE TOOLS — 팬 제작 도구 모음",
-      "STELLIVE TOOLS — Fan-made tool collection",
-      "STELLIVE TOOLS — ファンメイドツール集"
+      "스텔 노트 도구 모음 — 팬 제작 웹 도구",
+      "StelNote Tools — fan-made web tools",
+      "StelNote ツール集 — ファンメイドウェブツール"
     ],
     "a11y.skip": ["본문으로 바로 가기", "Skip to content", "本文へスキップ"],
 
     /* 상단 퀵 전환 바 · 내비 */
-    "qs.aria": ["스텔라이브 도구 전환", "STELLIVE tool switcher", "STELLIVEツール切り替え"],
+    "qs.aria": ["스텔 노트 도구 전환", "StelNote tool switcher", "StelNoteツール切り替え"],
     "qs.portal": ["스텔 노트", "StelNote", "StelNote"],
     "qs.music": ["뮤직", "Music", "ミュージック"],
     "qs.tools": ["도구 모음", "Tools", "ツール集"],
@@ -44,7 +44,7 @@
       "Unofficial fan project",
       "非公式ファンメイドプロジェクト"
     ],
-    "hero.title1": ["스텔라이브", "STELLIVE", "STELLIVE"],
+    "hero.title1": ["스텔 노트", "StelNote", "StelNote"],
     "hero.title2": ["도구 모음", "Tools", "ツール集"],
     "hero.sub": [
       '스텔라이브를 좋아하는 마음으로 혼자 만든 <strong>무료 웹 도구 3종</strong>이에요.\n        <br class="br-pc">설치도, 가입도, 결제도 없이 주소만 열면 바로 써요.\n        <br class="br-pc">스텔 노트에서 고른 <strong>다크·라이트</strong>와 <strong>최애 상징색</strong>이 이 페이지에도 그대로 이어져요.',
