@@ -2,7 +2,7 @@
 
 스텔라이브(STELLIVE)를 좋아해서 직접 만든 **무료 웹 도구 3종**을 한곳에 모아 둔 페이지입니다.
 설치할 것도, 가입할 것도, 돈 낼 것도 없이 링크만 열면 바로 쓸 수 있어요.
-**▶ 도구 모음 페이지 — <https://panda-lror7l.github.io/stellive-tools/>**
+**▶ 도구 모음 페이지 — <https://panda-lror7l.github.io/stelnote-tools/>**
 **먼저 열어 볼 곳은 스텔 노트(StelNote)** — 생일 D-DAY부터 연대기·멤버 도감·추천곡까지 한 페이지에 담았어요.
 
 > ⚠️ **비공식 팬 제작 프로젝트입니다. 스텔라이브 공식 서비스가 아닙니다.**
@@ -19,7 +19,7 @@
 
 ## 🧭 도구 모음 페이지
 
-세 도구를 카드로 모은 소개 페이지입니다 — <https://panda-lror7l.github.io/stellive-tools/>
+세 도구를 카드로 모은 소개 페이지입니다 — <https://panda-lror7l.github.io/stelnote-tools/>
 스텔 노트와 같은 오리진이라, 스텔 노트에서 고른 다크/라이트 테마와 최애 상징색이 이 페이지에도 그대로 이어집니다.
 
 ---

@@ -166,9 +166,9 @@
       "STELLIVEの曲を雰囲気やメンバー別に流して聴きたいとき"
     ],
     "tools.note": [
-      '세 도구 모두 서버·빌드 없이 정적 파일로 돌아가요. 자세한 설명과 사용법은 <a href="https://github.com/panda-lror7l/stellive-tools#readme" target="_blank" rel="noopener">README</a>에 정리해 뒀어요.',
-      'All three tools run as static files with no server or build. Setup notes and usage live in the <a href="https://github.com/panda-lror7l/stellive-tools#readme" target="_blank" rel="noopener">README</a>.',
-      '3つともサーバーもビルドも不要の静的ファイルで動きます。詳しい説明と使い方は<a href="https://github.com/panda-lror7l/stellive-tools#readme" target="_blank" rel="noopener">README</a>にまとめています。'
+      '세 도구 모두 서버·빌드 없이 정적 파일로 돌아가요. 자세한 설명과 사용법은 <a href="https://github.com/panda-lror7l/stelnote-tools#readme" target="_blank" rel="noopener">README</a>에 정리해 뒀어요.',
+      'All three tools run as static files with no server or build. Setup notes and usage live in the <a href="https://github.com/panda-lror7l/stelnote-tools#readme" target="_blank" rel="noopener">README</a>.',
+      '3つともサーバーもビルドも不要の静的ファイルで動きます。詳しい説明と使い方は<a href="https://github.com/panda-lror7l/stelnote-tools#readme" target="_blank" rel="noopener">README</a>にまとめています。'
     ],
 
     /* 캘린더 주소 */
