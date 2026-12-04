@@ -14,7 +14,7 @@
   // [한국어, English, 日本語]
   const DICT = {
     "page.title": [
-      "스텔 노트 도구 모음 — 팬 제작 웹 도구",
+      "스텔 노트 도구 모음 · StelNote Tools",
       "StelNote Tools — fan-made web tools",
       "StelNote ツール集 — ファンメイドウェブツール"
     ],
