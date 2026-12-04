@@ -141,12 +141,23 @@
     return { id: m.id, color: m.color, dark: paletteOf(m.color, "dark"), light: paletteOf(m.color, "light") };
   }
 
+  function themeColorFor(v, mode) {
+    const p = v && (v[mode] || v.dark);
+    return (p && p.p2) || (mode === "light" ? "#f7f7ff" : "#05060f");
+  }
+  function syncThemeColor() {
+    const mode = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", themeColorFor(readFav(), mode));
+  }
+
   function applyFavPalette() {
     const v = readFav();
     if (!v) {
       root.removeAttribute("data-fav");
       ["--p1", "--p2", "--p3", "--accent"].forEach((k) => root.style.removeProperty(k));
       paintFavMark(null);
+      syncThemeColor();
       return;
     }
     const mode = root.getAttribute("data-theme") === "light" ? "light" : "dark";
@@ -157,14 +168,12 @@
     root.style.setProperty("--accent", p.p2);
     root.setAttribute("data-fav", v.id);
     paintFavMark(v.id);
+    syncThemeColor();
   }
 
   function applyTheme(mode) {
     root.setAttribute("data-theme", mode);
     if (themeBtn) themeBtn.setAttribute("aria-pressed", String(mode === "light"));
-    const meta = document.querySelector('meta[name="theme-color"]:not([media])') ||
-      document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", mode === "light" ? "#f7f7ff" : "#05060f");
     applyFavPalette();
     repaintSky();
   }
