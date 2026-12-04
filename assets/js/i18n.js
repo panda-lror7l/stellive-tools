@@ -102,6 +102,12 @@
     ],
     "card.open": ["열기", "Open", "開く"],
     "card.repo": ["저장소", "Source", "ソース"],
+    "card.useK": ["이럴 때 쓰세요", "Use it when", "こんな時に"],
+    "card1.use": [
+      "멤버 정보·실시간 방송·내 팔로우 기록까지 한 번에 보고 싶을 때",
+      "You want member info, live status and your own follow record in one place",
+      "メンバー情報・ライブ配信・自分のフォロー記録を一度に見たいとき"
+    ],
     "card1.miniLabel": ["한 페이지에", "On one page", "1ページに"],
     "card1.mini1v": ["생일 · 기념일", "Birthdays & anniversaries", "誕生日・記念日"],
     "card1.mini2k": ["도감", "Archive", "図鑑"],
@@ -130,6 +136,11 @@
       "グッズ・イベント告知を自動反映"
     ],
     "card2.p3": ["StelLight 확정 방송 연동", "Confirmed streams from StelLight", "StelLightの確定配信と連携"],
+    "card2.use": [
+      "생일·기념일·확정 방송을 내 폰 캘린더에 자동 저장하고 싶을 때",
+      "You want birthdays, anniversaries and confirmed streams saved to your phone calendar",
+      "誕生日・記念日・確定配信をスマホのカレンダーに自動で入れたいとき"
+    ],
 
     "card3.kicker": ["MUSIC", "MUSIC", "ミュージック"],
     "card3.name": ["테마별 뮤직 플레이어", "Music player by theme", "テーマ別ミュージックプレーヤー"],
@@ -149,6 +160,11 @@
       "テーマ・メンバーフィルター・シャッフル"
     ],
     "card3.p3": ["PC 단축키 · 영상 모드", "Desktop shortcuts · video mode", "PCショートカット・動画モード"],
+    "card3.use": [
+      "스텔라이브 노래를 분위기·멤버별로 틀어 두고 듣고 싶을 때",
+      "You want to keep STELLIVE songs playing by mood or member",
+      "STELLIVEの曲を雰囲気やメンバー別に流して聴きたいとき"
+    ],
     "tools.note": [
       '세 도구 모두 서버·빌드 없이 정적 파일로 돌아가요. 자세한 설명과 사용법은 <a href="https://github.com/panda-lror7l/stellive-tools#readme" target="_blank" rel="noopener">README</a>에 정리해 뒀어요.',
       'All three tools run as static files with no server or build. Setup notes and usage live in the <a href="https://github.com/panda-lror7l/stellive-tools#readme" target="_blank" rel="noopener">README</a>.',
